@@ -1,0 +1,46 @@
+public abstract class Vehicle {
+    private String vehicleId;
+    private String brand;
+    private String model;
+    private double pricePerDay;
+    private boolean available;
+    public Vehicle(String vehicleId, String brand,
+                   String model, double pricePerDay) {
+        this.vehicleId = vehicleId;
+        this.brand = brand;
+        this.model = model;
+        this.pricePerDay = pricePerDay;
+        this.available = true;
+    }
+    public String getVehicleId() {
+        return vehicleId;
+    }
+    public String getBrand() {
+        return brand;
+    }
+    public String getModel() {
+        return model;
+    }
+    public double getPricePerDay() {
+        return pricePerDay;
+    }
+    public boolean isAvailable() {
+        return available;
+    }
+    public void setPricePerDay(double pricePerDay) {
+        if (pricePerDay > 0) {
+            this.pricePerDay = pricePerDay;
+        }
+    }
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+    public abstract double calculateRentalCost(int days);
+    public void displayDetails() {
+        System.out.println("Vehicle ID: " + vehicleId);
+        System.out.println("Brand: " + brand);
+        System.out.println("Model: " + model);
+        System.out.println("Price Per Day: " + pricePerDay);
+        System.out.println("Available: " + available);
+    }
+}
